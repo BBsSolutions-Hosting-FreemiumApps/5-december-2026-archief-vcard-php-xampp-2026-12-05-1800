@@ -1,0 +1,37 @@
+{
+  "name": "Peter Vondeling",
+  "role": "Eigenaar",
+  "company": "Funbedrukkingen",
+  "bio": "Alles voor bedrukking en promotie",
+
+  "brand": "#F2A61D",
+  "avatar": "img/funbedrukkingen-logo.png",
+  "background": "img/funbedrukkingen-splash.jpg",
+
+  "phone": "+31 6 12 34 56 78",
+  "email": "info@funbedrukkingen.nl",
+  "website": "https://funbedrukkingen.nl",
+  "whatsapp": "31612345678",
+  "address": "Voorbeeldstraat 1, 6711 AA Ede",
+
+  "hours": {
+    "ma": ["09:00", "17:00"],
+    "di": ["09:00", "17:00"],
+    "wo": ["09:00", "17:00"],
+    "do": ["09:00", "17:00"],
+    "vr": ["09:00", "17:00"],
+    "za": false,
+    "zo": false
+  },
+
+  "buttons": [
+    { "label": "Bellen",   "icon": "fas fa-phone",       "url": "tel:+31612345678" },
+    { "label": "Mail",     "icon": "fas fa-envelope",    "url": "mailto:info@funbedrukkingen.nl" },
+    { "label": "Website",  "icon": "fas fa-globe",       "url": "https://funbedrukkingen.nl" },
+    { "label": "Route",    "icon": "fas fa-map-marker",  "url": "https://maps.google.com/?q=Voorbeeldstraat+1+Ede" },
+    { "label": "Offerte",  "icon": "fas fa-file",        "url": "https://funbedrukkingen.nl/offerte" },
+    { "label": "WhatsApp", "icon": "fab fa-whatsapp",    "url": "https://wa.me/31612345678" }
+  ],
+
+  "toon_reclame": true
+}

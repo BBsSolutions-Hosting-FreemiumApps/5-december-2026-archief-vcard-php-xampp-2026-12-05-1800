@@ -1,0 +1,52 @@
+# MyFreemium — /vcard/
+# ------------------------------------------------------------------
+# Dit bestand hoort in dezelfde map als index.php en moet daar
+# .htaccess heten, zonder de .txt.
+
+RewriteEngine On
+
+# 1. De oude link naar create.html blijft werken
+RewriteRule ^create\.html$ create.php [L]
+
+# 2. Bestaande bestanden en mappen met rust laten.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# 3. Alles wat overblijft naar index.php.
+RewriteRule ^([a-z0-9_-]{3,40})/?$ index.php?u=$1 [L,QSA]
+
+# ------------------------------------------------------------------
+# LiteSpeed-cache voor deze hele map uitzetten.
+# De vcard-pagina's zijn persoonlijk en veranderen na elke wijziging;
+# een gecachete versie toont dan verouderde gegevens.
+<IfModule LiteSpeed>
+    CacheDisable public /vcard
+</IfModule>
+<IfModule mod_headers.c>
+    <FilesMatch "\.(php)$">
+        Header set X-LiteSpeed-Cache-Control "no-cache"
+        Header set Cache-Control "no-store, no-cache, must-revalidate"
+    </FilesMatch>
+</IfModule>
+
+# ------------------------------------------------------------------
+# Afscherming
+
+RedirectMatch 404 ^/vcard/data/admin/
+
+<FilesMatch "\.json$">
+    Require all denied
+    <IfModule !mod_authz_core.c>
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<Files "vakken.php">
+    Require all denied
+    <IfModule !mod_authz_core.c>
+        Deny from all
+    </IfModule>
+</Files>
+
+Options -Indexes

@@ -1,0 +1,22 @@
+# MyFreemium — /vcard/
+# ------------------------------------------------------------------
+# Zet dit bestand in dezelfde map als create.php.
+
+# De oude link naar create.html blijft werken
+RewriteEngine On
+RewriteRule ^create\.html$ create.php [L]
+
+# Administratie nooit publiek uitleesbaar, ook niet als je
+# ADMIN_DIR binnen de webroot laat staan
+RedirectMatch 404 ^/vcard/admin/
+
+# Kaart-json's niet los opvraagbaar; ze horen via de kaart te komen
+<FilesMatch "\.json$">
+    Require all denied
+    <IfModule !mod_authz_core.c>
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Geen directory listing
+Options -Indexes

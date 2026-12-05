@@ -1,0 +1,47 @@
+# MyFreemium — /vcard/
+# ------------------------------------------------------------------
+# Dit bestand hoort in dezelfde map als index.php en moet daar
+# .htaccess heten, zonder de .txt.
+
+RewriteEngine On
+
+# 1. De oude link naar create.html blijft werken
+RewriteRule ^create\.html$ create.php [L]
+
+# 2. Bestaande bestanden en mappen met rust laten.
+#    Zonder deze regel wordt create.php als klantnaam gelezen.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# 3. Alles wat overblijft naar index.php. Die kijkt zelf of het
+#    een klant is of een vakgebied uit de gids.
+#      /vcard/jansmit       een kaart
+#      /vcard/timmermannen  een gidspagina
+#      /vcard/gids          de startpagina van de gids
+RewriteRule ^([a-z0-9_-]{3,40})/?$ index.php?u=$1 [L,QSA]
+
+# ------------------------------------------------------------------
+# Afscherming
+
+# Administratie nooit publiek uitleesbaar
+RedirectMatch 404 ^/vcard/data/admin/
+
+# Kaart-json's niet los opvraagbaar; die horen via de kaart te komen
+<FilesMatch "\.json$">
+    Require all denied
+    <IfModule !mod_authz_core.c>
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# vakken.php is een gegevensbestand, geen pagina
+<Files "vakken.php">
+    Require all denied
+    <IfModule !mod_authz_core.c>
+        Deny from all
+    </IfModule>
+</Files>
+
+# Geen directory listing
+Options -Indexes

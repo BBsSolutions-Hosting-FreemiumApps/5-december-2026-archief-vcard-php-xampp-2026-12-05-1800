@@ -1,0 +1,35 @@
+# MyFreemium — /vcard/
+# ------------------------------------------------------------------
+# Dit bestand hoort in dezelfde map als index.php en create.php,
+# en moet daar .htaccess heten (zonder .txt).
+
+RewriteEngine On
+
+# 1. De oude link naar create.html blijft werken
+RewriteRule ^create\.html$ create.php [L]
+
+# 2. Bestaande bestanden en mappen met rust laten.
+#    Zonder deze regel zou create.php ook als klantnaam worden gelezen.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# 3. myfreemium.app/vcard/jansmit  →  index.php?u=jansmit
+RewriteRule ^([a-z0-9_-]{3,40})/?$ index.php?u=$1 [L,QSA]
+
+# ------------------------------------------------------------------
+# Afscherming
+
+# Administratie nooit publiek uitleesbaar
+RedirectMatch 404 ^/vcard/admin/
+
+# Kaart-json's niet los opvraagbaar; die horen via de kaart te komen
+<FilesMatch "\.json$">
+    Require all denied
+    <IfModule !mod_authz_core.c>
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Geen directory listing
+Options -Indexes

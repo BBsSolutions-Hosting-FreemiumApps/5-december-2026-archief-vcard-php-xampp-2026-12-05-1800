@@ -7,6 +7,9 @@ OF
 
 # Archief: vcard PHP-prototype (XAMPP)
 
+![Preview](preview.png)
+
+
 Dit is de vroege lokale PHP-versie van het vcard-systeem, gebouwd in september 2026 op een XAMPP-omgeving (htdocs).
 
 ## Status

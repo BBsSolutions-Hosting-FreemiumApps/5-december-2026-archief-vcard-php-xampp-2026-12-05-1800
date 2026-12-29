@@ -1,3 +1,10 @@
+FOLDER vCard
+
+OF
+
+05092026 ?
+
+
 # Archief: vcard PHP-prototype (XAMPP)
 
 Dit is de vroege lokale PHP-versie van het vcard-systeem, gebouwd in september 2026 op een XAMPP-omgeving (htdocs).

@@ -1,8 +1,8 @@
-FOLDER vCard
+ FOLDER vCard  index.php ?
 
 OF
 
-05092026 ?
+05092026 ?  index.php  ?
 
 
 # Archief: vcard PHP-prototype (XAMPP)
